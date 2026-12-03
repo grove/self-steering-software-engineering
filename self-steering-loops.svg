@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">Self-Steering Software Engineering — Three Concurrent Feedback Loops</title>
+  <desc id="diagram-desc">Diagram showing three nested feedback loops (Inner Execution, Outer Strategy, and Learning Capability) connected to the surrounding engineering system, independent verification signals, and delegated authority guardrails.</desc>
+
+  <defs>
+    <style>
+      .font { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+      .title { font-size: 26px; font-weight: 700; fill: #0F172A; letter-spacing: -0.02em; }
+      .subtitle { font-size: 14.5px; font-weight: 400; fill: #475569; }
+      .pill-text { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
+      .loop-q { font-size: 16px; font-weight: 700; fill: #0F172A; }
+      .loop-steps { font-size: 12.5px; font-weight: 500; fill: #334155; }
+      .loop-sub { font-size: 11.5px; font-style: italic; fill: #475569; }
+      .card-title { font-size: 14.5px; font-weight: 700; fill: #0F172A; }
+      .card-tag { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; }
+      .card-body { font-size: 12.5px; font-weight: 400; fill: #334155; }
+      .card-bold { font-weight: 600; fill: #0F172A; }
+      .footer-text { font-size: 13px; font-weight: 500; fill: #334155; }
+      .footer-em { font-weight: 700; fill: #0F172A; }
+    </style>
+
+    <filter id="card-shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.06"/>
+    </filter>
+
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4338CA"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+    <marker id="arrow-emerald" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#047857"/>
+    </marker>
+  </defs>
+
+  <!-- Background Card -->
+  <rect x="8" y="8" width="1184" height="704" rx="18" fill="#FAF9F6" stroke="#E2E0D8" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="48" y="54" class="font title">Self-Steering Software Engineering</text>
+  <text x="48" y="79" class="font subtitle">Three concurrent feedback loops shifting engineering judgment into the system around the model</text>
+
+  <!-- Subtle divider under header -->
+  <line x1="48" y1="98" x2="1152" y2="98" stroke="#E6E4DC" stroke-width="1"/>
+
+  <!-- ================= THREE CONCENTRIC FEEDBACK LOOPS ================= -->
+
+  <!-- 1. LEARNING LOOP (Outermost Ellipse) -->
+  <ellipse cx="385" cy="378" rx="330" ry="252" fill="#EEF2FF" fill-opacity="0.72" stroke="#4338CA" stroke-width="2.5"/>
+  <!-- Clockwise circulation arrows on Learning Loop -->
+  <polygon points="55,367 48,383 62,383" fill="#4338CA"/>
+  <g transform="translate(682,486) rotate(31)">
+    <polygon points="0,9 -7,-7 7,-7" fill="#4338CA"/>
+  </g>
+
+  <!-- Learning Loop Labels -->
+  <rect x="267" y="146" width="236" height="22" rx="11" fill="#4338CA"/>
+  <text x="385" y="161" text-anchor="middle" class="font pill-text" fill="#FFFFFF">LEARNING LOOP · CAPABILITY</text>
+  <text x="385" y="191" text-anchor="middle" class="font loop-q">“How do we get better at engineering?”</text>
+  <text x="385" y="213" text-anchor="middle" class="font loop-steps">Observe → Hypothesize → Experiment → Evaluate → Retain or Delete</text>
+  <text x="385" y="233" text-anchor="middle" class="font loop-sub">Improves the engineering system &amp; human skill — model weights stay unchanged</text>
+
+  <!-- 2. OUTER LOOP (Middle Ellipse) -->
+  <ellipse cx="385" cy="442" rx="255" ry="178" fill="#FFFBEB" fill-opacity="0.92" stroke="#D97706" stroke-width="2.5"/>
+  <!-- Clockwise circulation arrows on Outer Loop -->
+  <polygon points="130,431 123,447 137,447" fill="#D97706"/>
+  <polygon points="640,453 633,437 647,437" fill="#D97706"/>
+
+  <!-- Outer Loop Labels -->
+  <rect x="285" y="286" width="200" height="22" rx="11" fill="#B45309"/>
+  <text x="385" y="301" text-anchor="middle" class="font pill-text" fill="#FFFFFF">OUTER LOOP · STRATEGY</text>
+  <text x="385" y="331" text-anchor="middle" class="font loop-q">“Is there a better approach?”</text>
+  <text x="385" y="353" text-anchor="middle" class="font loop-steps">Observe → Reassess → Investigate → Adapt → Continue</text>
+  <text x="385" y="373" text-anchor="middle" class="font loop-sub">Fires during smooth green-CI progress as well as after failures</text>
+
+  <!-- 3. INNER LOOP (Innermost Ellipse) -->
+  <ellipse cx="385" cy="505" rx="168" ry="102" fill="#ECFDF5" stroke="#059669" stroke-width="2.5"/>
+  <!-- Clockwise circulation arrows on Inner Loop -->
+  <polygon points="217,494 210,510 224,510" fill="#059669"/>
+  <polygon points="553,516 546,500 560,500" fill="#059669"/>
+
+  <!-- Inner Loop Labels -->
+  <rect x="286" y="427" width="198" height="22" rx="11" fill="#047857"/>
+  <text x="385" y="442" text-anchor="middle" class="font pill-text" fill="#FFFFFF">INNER LOOP · EXECUTION</text>
+  <text x="385" y="476" text-anchor="middle" class="font loop-q">“Are we building it right?”</text>
+  <text x="385" y="504" text-anchor="middle" class="font loop-steps">Implement → Test → Review</text>
+  <text x="385" y="524" text-anchor="middle" class="font loop-steps">Correct → Integrate</text>
+  <text x="385" y="553" text-anchor="middle" class="font loop-sub">Improves the software itself</text>
+
+  <!-- ================= CONNECTORS TO RIGHT-HAND CARDS ================= -->
+
+  <!-- Connector 1: Learning Loop -> Card 1 -->
+  <line x1="624" y1="204" x2="762" y2="204" stroke="#4338CA" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrow-indigo)"/>
+  <circle cx="624" cy="204" r="4.5" fill="#4338CA" stroke="#FAF9F6" stroke-width="1.5"/>
+
+  <!-- Connector 2: Outer Loop -> Card 2 -->
+  <line x1="625" y1="382" x2="762" y2="382" stroke="#B45309" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrow-amber)"/>
+  <circle cx="625" cy="382" r="4.5" fill="#B45309" stroke="#FAF9F6" stroke-width="1.5"/>
+
+  <!-- Connector 3: Inner/Outer Boundary -> Card 3 -->
+  <line x1="537" y1="548" x2="762" y2="548" stroke="#047857" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrow-emerald)"/>
+  <circle cx="537" cy="548" r="4.5" fill="#047857" stroke="#FAF9F6" stroke-width="1.5"/>
+
+  <!-- ================= RIGHT-HAND PILLAR CARDS ================= -->
+
+  <!-- Card 1: Engineering Environment (Indigo) -->
+  <g filter="url(#card-shadow)">
+    <rect x="772" y="126" width="380" height="154" rx="12" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+    <rect x="772" y="126" width="6" height="154" rx="3" fill="#4338CA"/>
+  </g>
+  <text x="794" y="150" class="font card-tag" fill="#4338CA">WHERE LEARNING LIVES</text>
+  <text x="794" y="172" class="font card-title">The Engineering System</text>
+  <circle cx="799" cy="195" r="2.8" fill="#4338CA"/>
+  <text x="810" y="199" class="font card-body"><tspan class="card-bold">Discoverability:</tspan> repo structure, rules &amp; capability maps</text>
+  <circle cx="799" cy="218" r="2.8" fill="#4338CA"/>
+  <text x="810" y="222" class="font card-body"><tspan class="card-bold">Decision traces:</tspan> triggers, trade-offs &amp; validity bounds</text>
+  <circle cx="799" cy="241" r="2.8" fill="#4338CA"/>
+  <text x="810" y="245" class="font card-body"><tspan class="card-bold">Transfer checks:</tspan> held-out tasks &amp; regression tracking</text>
+  <circle cx="799" cy="264" r="2.8" fill="#4338CA"/>
+  <text x="810" y="268" class="font card-body"><tspan class="card-bold">Subtractive hygiene:</tspan> prune rules as models improve</text>
+
+  <!-- Card 2: Signals & Independent Verification (Amber) -->
+  <g filter="url(#card-shadow)">
+    <rect x="772" y="302" width="380" height="154" rx="12" fill="#FFFFFF" stroke="#FDE68A" stroke-width="1.5"/>
+    <rect x="772" y="302" width="6" height="154" rx="3" fill="#D97706"/>
+  </g>
+  <text x="794" y="326" class="font card-tag" fill="#B45309">HOW COURSE CORRECTIONS ARE PROVED</text>
+  <text x="794" y="348" class="font card-title">Signals &amp; Independent Evidence</text>
+  <circle cx="799" cy="371" r="2.8" fill="#D97706"/>
+  <text x="810" y="375" class="font card-body"><tspan class="card-bold">Green-CI triggers:</tspan> duplication, variants &amp; clashes</text>
+  <circle cx="799" cy="394" r="2.8" fill="#D97706"/>
+  <text x="810" y="398" class="font card-body"><tspan class="card-bold">External oracles:</tspan> reference engines &amp; unseen loads</text>
+  <circle cx="799" cy="417" r="2.8" fill="#D97706"/>
+  <text x="810" y="421" class="font card-body"><tspan class="card-bold">Negative controls:</tspan> deliberately broken builds must fail</text>
+  <circle cx="799" cy="440" r="2.8" fill="#D97706"/>
+  <text x="810" y="444" class="font card-body"><tspan class="card-bold">Tiered budgets:</tspan> cheap probes before deep audits</text>
+
+  <!-- Card 3: Delegated Authority & Guardrails (Emerald) -->
+  <g filter="url(#card-shadow)">
+    <rect x="772" y="478" width="380" height="154" rx="12" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.5"/>
+    <rect x="772" y="478" width="6" height="154" rx="3" fill="#059669"/>
+  </g>
+  <text x="794" y="502" class="font card-tag" fill="#047857">BOUNDING THE BLAST RADIUS</text>
+  <text x="794" y="524" class="font card-title">Delegated Authority &amp; Guardrails</text>
+  <circle cx="799" cy="547" r="2.8" fill="#059669"/>
+  <text x="810" y="551" class="font card-body"><tspan class="card-bold">Autonomous:</tspan> internal structure, ordering &amp; reuse</text>
+  <circle cx="799" cy="570" r="2.8" fill="#059669"/>
+  <text x="810" y="574" class="font card-body"><tspan class="card-bold">Hard limits:</tspan> isolation, budgets &amp; integration gates</text>
+  <circle cx="799" cy="593" r="2.8" fill="#059669"/>
+  <text x="810" y="597" class="font card-body"><tspan class="card-bold">Human-owned:</tspan> goals, contracts, gates &amp; trade-offs</text>
+  <circle cx="799" cy="616" r="2.8" fill="#059669"/>
+  <text x="810" y="620" class="font card-body"><tspan class="card-bold">Active understanding:</tspan> drills &amp; real operational grasp</text>
+
+  <!-- ================= BOTTOM TAKEAWAY BAR ================= -->
+  <rect x="48" y="654" width="1104" height="38" rx="10" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="600" y="678" text-anchor="middle" class="font footer-text">
+    <tspan class="footer-em">Core principle:</tspan> Faster execution alone builds the wrong thing sooner — value comes from verified outcomes, not volume of code.
+  </text>
+</svg>

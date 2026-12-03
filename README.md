@@ -8,6 +8,8 @@ Modern coding agents are already good at finishing tickets, passing tests, and k
 
 This repository explores **self-steering software engineering**: shifting more technical judgment into the engineering system around the model—its repository structure, context discovery, verification harnesses, boundaries, and decision records—and asking honestly where that works, where it breaks down, and what it costs.
 
+![Self-Steering Software Engineering — Three Concurrent Feedback Loops](./self-steering-loops.svg)
+
 ---
 
 ## Two Ways to Read
@@ -69,6 +71,7 @@ Coding agents have made the inner loop dramatically faster. Without a stronger o
 | [self-steering-software-engineering.md](./self-steering-software-engineering.md) | The original technical essay (*From autonomous coding to engineering judgment*) |
 | [the-green-build.md](./the-green-build.md) | *The Green Build* — full novel manuscript in Markdown |
 | [the-green-build.epub](./the-green-build.epub) | *The Green Build* — packaged EPUB edition for e-readers |
+| [self-steering-loops.svg](./self-steering-loops.svg) | Overview diagram of the three concurrent feedback loops and guardrails |
 | [LICENSE](./LICENSE) | Apache License 2.0 |
 
 ---
