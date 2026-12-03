@@ -112,11 +112,11 @@
   <text x="794" y="150" class="font card-tag" fill="#4338CA">WHERE LEARNING LIVES</text>
   <text x="794" y="172" class="font card-title">The Engineering System</text>
   <circle cx="799" cy="195" r="2.8" fill="#4338CA"/>
-  <text x="810" y="199" class="font card-body"><tspan class="card-bold">Discoverability:</tspan> repo structure, rules &amp; capability maps</text>
+  <text x="810" y="199" class="font card-body"><tspan class="card-bold">Environment:</tspan> runnable builds, tests, logs &amp; repo maps</text>
   <circle cx="799" cy="218" r="2.8" fill="#4338CA"/>
   <text x="810" y="222" class="font card-body"><tspan class="card-bold">Decision traces:</tspan> triggers, trade-offs &amp; validity bounds</text>
   <circle cx="799" cy="241" r="2.8" fill="#4338CA"/>
-  <text x="810" y="245" class="font card-body"><tspan class="card-bold">Transfer checks:</tspan> held-out tasks &amp; regression tracking</text>
+  <text x="810" y="245" class="font card-body"><tspan class="card-bold">Transfer checks:</tspan> held-out tasks &amp; upgrade replays</text>
   <circle cx="799" cy="264" r="2.8" fill="#4338CA"/>
   <text x="810" y="268" class="font card-body"><tspan class="card-bold">Subtractive hygiene:</tspan> prune rules as models improve</text>
 
@@ -128,13 +128,13 @@
   <text x="794" y="326" class="font card-tag" fill="#B45309">HOW COURSE CORRECTIONS ARE PROVED</text>
   <text x="794" y="348" class="font card-title">Signals &amp; Independent Evidence</text>
   <circle cx="799" cy="371" r="2.8" fill="#D97706"/>
-  <text x="810" y="375" class="font card-body"><tspan class="card-bold">Green-CI triggers:</tspan> duplication, variants &amp; clashes</text>
+  <text x="810" y="375" class="font card-body"><tspan class="card-bold">Green-CI triggers:</tspan> duplication, boundaries &amp; clashes</text>
   <circle cx="799" cy="394" r="2.8" fill="#D97706"/>
-  <text x="810" y="398" class="font card-body"><tspan class="card-bold">External oracles:</tspan> reference engines &amp; unseen loads</text>
+  <text x="810" y="398" class="font card-body"><tspan class="card-bold">Independent checks:</tspan> locked tests, oracles &amp; reviews</text>
   <circle cx="799" cy="417" r="2.8" fill="#D97706"/>
   <text x="810" y="421" class="font card-body"><tspan class="card-bold">Negative controls:</tspan> deliberately broken builds must fail</text>
   <circle cx="799" cy="440" r="2.8" fill="#D97706"/>
-  <text x="810" y="444" class="font card-body"><tspan class="card-bold">Tiered budgets:</tspan> cheap probes before deep audits</text>
+  <text x="810" y="444" class="font card-body"><tspan class="card-bold">Tiered budgets:</tspan> cheap probes before full prototypes</text>
 
   <!-- Card 3: Delegated Authority & Guardrails (Emerald) -->
   <g filter="url(#card-shadow)">

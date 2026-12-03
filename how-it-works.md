@@ -18,7 +18,7 @@ There is no framework or agent to install. The approach works with existing codi
 
 Feedback operates across three concurrent loops:
 
-- **Inner loop (Execution):** *Implement → Test → Review → Correct → Integrate.* Writes code for the current task, runs checks, and integrates changes. Modern coding agents are already fast here.
+- **Inner loop (Execution):** *Implement → Test → Review → Correct → Integrate.* Writes code for the current task, runs checks, and integrates changes. Modern coding agents are fast here when local builds, tests, and logs are easy to run and inspect and verification stays independent of the implementation.
 - **Outer loop (Strategy):** *Observe → Reassess → Investigate → Adapt → Continue.* Questions whether the current technical plan is still right, even when CI is green, and tests better approaches before complexity hardens.
 - **Learning loop (Capability):** *Observe → Hypothesize → Experiment → Evaluate → Retain, revise, or discard.* Improves repository instructions, layout, discovery paths, and checks so future sessions make better calls, and removes rules that stop paying off.
 
@@ -35,7 +35,7 @@ A self-steering workflow behaves differently:
 1. **Task assigned.** A human asks for push notifications.
 2. **Context check.** Before writing code, the agent reads repository rules, existing notification code, and open branches.
 3. **Duplication spotted.** It finds closely related dispatch and retry logic across email and SMS.
-4. **Reassessment.** It checks whether a shared mechanism can handle push cleanly, or whether lifecycles and failure domains differ enough that keeping them separate is safer (avoiding *bad consolidation*).
+4. **Reassessment.** It compares concrete options (extending a shared mechanism, extracting a small helper, or keeping push separate) and checks whether lifecycles and failure domains align, avoiding *bad consolidation*.
 5. **Isolated test.** The agent prototypes the shared path in a separate git worktree without disturbing the main checkout.
 6. **Independent review.** A fresh context reviews the prototype to check invariants and flag brittle abstractions.
 7. **Plan revision.** If the evidence holds up, it extends the shared code instead of adding a third subsystem.
@@ -58,7 +58,7 @@ Learning: No new repository rule needed; existing discovery guidance worked.
 
 The simplest setup uses no external orchestrator, watcher agent, or daemon. Guided by repository instructions, the primary agent watches for structural signals during normal work and runs a lightweight reassessment check when something looks off.
 
-Because the implementing agent can still develop tunnel vision and miss structural signals, missed opportunities surface through human review, periodic milestone checks, or independent reviews. Those misses then feed the learning loop so future runs catch similar patterns earlier. Heavier triggers (lifecycle hooks, CI checks, or scheduled audits) can be added later if simpler checks keep missing real problems.
+Because the implementing agent can still develop tunnel vision and miss structural signals, teams can add simple automated checks when misses recur: duplicate-code detectors, module-boundary linters, or overlapping-branch checks. Static tools only catch obvious structural overlap, so subtler misses still surface through human review, periodic milestone checks, or independent reviews and feed the learning loop. Reserve multi-worktree prototyping for higher-stakes choices that objective checks can settle; comparing several AI-generated designs without a clear test rarely justifies the extra cost.
 
 ## 3. Mapping the idea to existing tools
 
@@ -66,11 +66,12 @@ Most of the required mechanisms already exist in current coding-agent setups:
 
 | Mechanism | Purpose |
 |---|---|
+| Local dev and test environment | Fast local builds, runnable tests, and inspectable logs or state |
 | `AGENTS.md` / `CLAUDE.md` | Repository rules, invariants, and authority boundaries |
 | Skills / reusable workflows | Repeatable investigation, consolidation, and verification procedures |
 | Subagents / fresh contexts | Independent architectural and verification reviews that reduce (though do not eliminate) anchoring bias |
 | Git worktrees | Isolated checkouts for testing alternative designs safely |
-| Tests, CI, and external oracles | Objective correctness checks, including negative controls |
+| Tests, linters, CI, and external oracles | Independent correctness checks (locked tests, negative controls) and automated structural checks |
 | Git history and branches | Finding prior implementations and reusable work |
 | Issues, PRs, and decision traces | Lightweight engineering record and human legibility |
 | Permissions and integration gates | Hard limits on autonomous scope and blast radius |
@@ -127,7 +128,7 @@ Suppose an agent misses an existing authentication module and writes a duplicate
 
 The model does not need to remember earlier conversations; the repository holds the engineering memory. Testing for transfer separates real improvement from rule accumulation.
 
-Every rule costs context and attention (*procedural debt*), so learning has to be subtractive as well as additive. Delete or simplify instructions that stop paying for themselves, especially as newer models handle those checks on their own. Today this loop is mostly human-led: edits to instructions and workflows carry risks of overfitting and drift, so they belong under the same review discipline as code changes.
+Every rule costs context and attention (*procedural debt*), so learning has to be subtractive as well as additive. Formal experiments rarely pay off for small edits. Instead, replay a handful of saved tasks during model upgrades or larger workflow changes, disable individual rules, and delete any whose removal makes no difference. Today this loop is mostly human-led: edits to instructions and workflows carry risks of overfitting and drift, so they belong under the same review discipline as code changes.
 
 ## 5. A real example
 

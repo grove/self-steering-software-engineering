@@ -32,7 +32,7 @@ This mirrors Chris Argyris and Donald Schön's distinction between single-loop, 
 
 *Implement → Test → Review → Correct → Integrate*
 
-Modern coding agents are already capable here. Given a clear task, they can write code, run tests, address review feedback, and integrate changes with little supervision.
+Modern coding agents are already capable here, provided they can run local builds, execute tests, and inspect logs or state directly, and provided verification stays independent enough that an agent cannot weaken tests to match its own code.
 
 The weakness shows up across a sequence of tasks. Suppose an agent builds three related features in a row. Each works and passes its tests, yet each adds another variation of the same mechanism when a single shared implementation would handle all three with far less complexity. Nothing in the ordinary build-and-test cycle catches that.
 
@@ -68,7 +68,9 @@ Workspace isolation, least-privilege permissions, resource caps, and independent
 
 Reassessment costs time, tokens, and attention. An agent that second-guesses every task will spend its budget investigating alternatives instead of shipping software. Worse than wasted compute is *bad consolidation*: merging two implementations that look similar today even though they have different lifecycles or failure domains, trading harmless duplication for the wrong abstraction.
 
-Signals like emerging duplication and proliferating one-off variants depend heavily on context. Duplication in a throwaway prototype is fine; duplication in a core execution engine deserves a closer look. Investigation depth should scale with the stakes, uncertainty, and cost of a mistake. Start with cheap probes and narrow experiments; reserve deep investigations for high-stakes commitments with explicit stopping conditions. A brief check that confirms the current plan is sound still pays for itself.
+Signals like emerging duplication and proliferating one-off variants depend heavily on context. Duplication in a throwaway prototype is fine; duplication in a core execution engine deserves a closer look. Because repository instructions are easy to miss mid-task, teams can pair them with simple automated checks such as duplicate-code detectors, module-boundary linters, or overlapping-branch checks, keeping in mind that static tools only flag obvious structural overlap.
+
+When a signal warrants a pause, compare a few concrete options, including leaving implementations separate. Investigation depth should scale with the stakes, uncertainty, and cost of a mistake. Start with cheap probes and narrow experiments; reserve multi-branch prototypes and deep investigations for high-stakes commitments that objective checks can settle, with explicit stopping conditions. A brief check that confirms the current plan is sound still pays for itself.
 
 Self-steering also has clear economic boundaries. When a developer is actively working alongside an agent on a small task, a two-minute human course correction beats an expensive multi-agent investigation. Autonomous reassessment earns its keep over longer unattended horizons, parallel workstreams, and high-correctness codebases where unexamined architectural drift compounds faster than a human checks in.
 
@@ -106,7 +108,7 @@ The engineering process must itself be subject to engineering.
 
 Every instruction competes for an agent's attention. Every specialist adds coordination overhead. Every check consumes time and compute. Reasonable fixes added one by one accumulate into *procedural debt*, leaving a workflow cluttered and slow.
 
-Learning must therefore be subtractive as well as additive. Deleting an ineffective rule, merging overlapping skills, or making codebase structure easier to discover often beats adding another instruction. That matters even more as models improve. A prompt rule reminding an agent to search for existing parsers before writing a new one may help today and become dead weight, or an active hindrance, once a newer model checks the repository on its own.
+Learning must therefore be subtractive as well as additive. Deleting an ineffective rule, merging overlapping skills, or making codebase structure easier to discover often beats adding another instruction. That matters even more as models improve. A prompt rule reminding an agent to search for existing parsers before writing a new one may help today and become dead weight, or an active hindrance, once a newer model checks the repository on its own. Model upgrades and large workflow revisions are good times to replay a handful of past tasks with individual rules disabled and delete any rule whose removal makes no difference.
 
 ## Measuring engineering value
 
