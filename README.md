@@ -6,7 +6,7 @@ Coding agents can finish tickets, pass tests, and keep CI green while still dupl
 
 This repository contains three texts exploring the idea (no code or framework to install):
 
-- **[How it works in practice](./how-it-works.md)** — a ~6-minute practical overview (~1,500 words) with an everyday walkthrough, tool mapping, and an illustrative `AGENTS.md` example
+- **[How it works in practice](./how-it-works.md)** — a ~6-minute practical overview (~1,500 words)
 - **[Self-steering software engineering](./self-steering-software-engineering.md)** — a ~10-minute technical essay (~2,400 words)
 - **[The Green Build](./the-green-build.md)** ([EPUB](./the-green-build.epub)) — a ~1-hour business novel (~14,200 words)
 
@@ -14,7 +14,7 @@ This repository contains three texts exploring the idea (no code or framework to
 
 ![Self-Steering Software Engineering — Three Concurrent Feedback Loops](./self-steering-loops.svg)
 
-The idea splits engineering feedback into three concurrent loops—ongoing responsibilities running in parallel across different timescales, rather than sequential phases or separate agent roles:
+Engineering feedback runs across three concurrent loops: ongoing responsibilities on different timescales, not sequential phases or separate agent roles.
 
 | Loop | Core question | What it does in practice | What improves |
 |---|---|---|---|
@@ -22,7 +22,7 @@ The idea splits engineering feedback into three concurrent loops—ongoing respo
 | **Outer (Strategy)** | Is there a better approach? | Fires mid-milestone, even when CI is green, when duplication, workarounds, or new findings show the plan is drifting. Tests a simpler path or reuses existing code in isolation before changing course. | The plan and architecture |
 | **Learning (Capability)** | How do we make better calls next time? | Turns surprises, rework, and human course corrections into changes to the environment around the model (repo layout, discovery, checks), and deletes rules that stop paying for themselves. | The engineering system (model weights stay unchanged) |
 
-Coding agents have made the **inner loop** much faster, so an unexamined plan can now accumulate duplicate subsystems and avoidable complexity in days instead of months. The **outer loop** catches structural drift before it hardens, and the **learning loop** improves the workflow over time, including pruning rules that become dead weight as models get better.
+Coding agents have made the inner loop much faster, so an unexamined plan can accumulate duplicate subsystems and avoidable complexity in days instead of months. The outer loop catches structural drift before it hardens, and the learning loop improves the workflow over time, including deleting rules that become dead weight as models improve.
 
 Humans still set product goals, binding constraints, risk limits, and hard-to-reverse commitments. Autonomous changes stay bounded, reversible, and backed by independent verification.
 
@@ -38,12 +38,12 @@ In an isolated checkout, it wrote about 20 lines of test harness (and no product
 
 [**How Self-Steering Software Engineering Works**](./how-it-works.md) *(~1,500 words · ~6-minute read)*
 
-A quick, concrete guide to how the idea looks in day-to-day agentic coding:
+Shows how the idea applies to current coding agents:
 
-- Step-by-step walkthrough using an everyday notification-system scenario
-- How the concepts map to existing tools (`AGENTS.md`, skills, subagents, git worktrees, CI, decision traces)
-- An illustrative `AGENTS.md` example and how the repository acts as long-term memory
-- Side-by-side comparison of conventional vs. self-steering workflows
+- Step-by-step walkthrough using a notification-system scenario
+- Mapping to existing tools (`AGENTS.md`, skills, subagents, git worktrees, CI, decision traces)
+- A minimal repository setup, an example `AGENTS.md`, and the empirical learning loop
+- Comparison of conventional and self-steering workflows
 
 ### The technical essay
 
