@@ -43,11 +43,22 @@ A self-steering workflow behaves differently:
 
 The human never asked for a refactor. Checking for structural drift was part of the workflow.
 
+An example PR decision trace for that change might look like this:
+
+```text
+Trigger: Email and SMS duplicate retry and formatting logic.
+Alternatives: Standalone push subsystem vs. shared delivery mechanism.
+Evidence: Worktree prototype passes existing tests and preserves provider-specific failure isolation.
+Decision: Extend the shared delivery mechanism.
+Cost: 8 minutes of investigation and review.
+Learning: No new repository rule needed; existing discovery guidance worked.
+```
+
 ### Who triggers the outer loop?
 
 The simplest setup uses no external orchestrator, watcher agent, or daemon. Guided by repository instructions, the primary agent watches for structural signals during normal work and runs a lightweight reassessment check when something looks off.
 
-Heavier triggers (lifecycle hooks, CI checks, or scheduled audits) can be added later if simpler checks keep missing real problems.
+Because the implementing agent can still develop tunnel vision and miss structural signals, missed opportunities surface through human review, periodic milestone checks, or independent reviews. Those misses then feed the learning loop so future runs catch similar patterns earlier. Heavier triggers (lifecycle hooks, CI checks, or scheduled audits) can be added later if simpler checks keep missing real problems.
 
 ## 3. Mapping the idea to existing tools
 
@@ -63,6 +74,8 @@ Most of the required mechanisms already exist in current coding-agent setups:
 | Git history and branches | Finding prior implementations and reusable work |
 | Issues, PRs, and decision traces | Lightweight engineering record and human legibility |
 | Permissions and integration gates | Hard limits on autonomous scope and blast radius |
+
+Keep guidance and enforcement distinct. Repository instructions and skills shape judgment, but they are advisory and can be missed during long sessions, context compaction, or parallel runs. Hard constraints belong in enforceable tooling: permissions, automated tests, and merge gates.
 
 ### A minimal repository setup
 
