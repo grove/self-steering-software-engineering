@@ -13,13 +13,17 @@ This repository contains two texts exploring the idea (no code or framework to i
 
 ![Self-Steering Software Engineering — Three Concurrent Feedback Loops](./self-steering-loops.svg)
 
-The framework splits engineering feedback into three concurrent loops:
+The idea splits engineering feedback into three concurrent loops—ongoing responsibilities running in parallel across different timescales, rather than sequential phases or separate agent roles:
 
-- **Inner loop (execution):** Write code, run tests, fix review comments, and merge. Coding agents already speed this up.
-- **Outer loop (strategy):** Notice mid-milestone, even when CI is green, that the current plan is creating duplication or friction, then investigate and verify a simpler option before changing course.
-- **Learning loop (capability):** Improve the surrounding engineering system (repo layout, workflows, checks) so those calls happen earlier and at lower cost next time, and remove rules that stop helping.
+| Loop | Core question | What it does in practice | What improves |
+|---|---|---|---|
+| **Inner (Execution)** | Are we building this right? | Writes code for the assigned task, runs tests, addresses review comments, and merges. Coding agents already make this fast. | The software |
+| **Outer (Strategy)** | Is there a better approach? | Fires mid-milestone, even when CI is green, when duplication, workarounds, or new findings show the plan is drifting. Tests a simpler path or reuses existing code in isolation before changing course. | The plan and architecture |
+| **Learning (Capability)** | How do we make better calls next time? | Turns surprises, rework, and human course corrections into changes to the environment around the model (repo layout, discovery, checks), and deletes rules that stop paying for themselves. | The engineering system (model weights stay unchanged) |
 
-Faster execution on its own just builds the wrong thing sooner. Humans still set product goals, constraints, risk limits, and irreversible commitments; autonomous changes stay bounded, reversible, and backed by independent verification.
+Coding agents have made the **inner loop** much faster, so an unexamined plan can now accumulate duplicate subsystems and avoidable complexity in days instead of months. The **outer loop** catches structural drift before it hardens, and the **learning loop** improves the workflow over time, including pruning rules that become dead weight as models get better.
+
+Humans still set product goals, binding constraints, risk limits, and hard-to-reverse commitments. Autonomous changes stay bounded, reversible, and backed by independent verification.
 
 ## A concrete example
 
