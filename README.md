@@ -6,7 +6,7 @@ Coding agents can finish tickets, pass tests, and keep CI green while still dupl
 
 This repository contains three texts exploring the idea (no code or framework to install):
 
-- **[How it works in practice](./how-it-works.md)** — a ~6-minute practical overview (~1,500 words)
+- **[How it works in practice](./how-it-works.md)** — a ~7-minute practical overview (~1,600 words)
 - **[Self-steering software engineering](./self-steering-software-engineering.md)** — a ~10-minute technical essay (~2,400 words)
 - **[The Green Build](./the-green-build.md)** ([EPUB](./the-green-build.epub)) — a ~1-hour business novel (~14,200 words)
 
@@ -36,7 +36,7 @@ In an isolated checkout, it wrote about 20 lines of test harness (and no product
 
 ### The practical overview
 
-[**How Self-Steering Software Engineering Works**](./how-it-works.md) *(~1,500 words · ~6-minute read)*
+[**How Self-Steering Software Engineering Works**](./how-it-works.md) *(~1,600 words · ~7-minute read)*
 
 Shows how the idea applies to current coding agents:
 

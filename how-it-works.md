@@ -36,8 +36,8 @@ A self-steering workflow behaves differently:
 2. **Context check.** Before writing code, the agent reads repository rules, existing notification code, and open branches.
 3. **Duplication spotted.** It finds closely related dispatch and retry logic across email and SMS.
 4. **Reassessment.** It checks whether a shared mechanism can handle push cleanly, or whether lifecycles and failure domains differ enough that keeping them separate is safer (avoiding *bad consolidation*).
-5. **Independent review.** A fresh context reviews the proposed change to check invariants and flag brittle abstractions.
-6. **Isolated test.** The agent prototypes the shared path in a separate git worktree without disturbing the main checkout.
+5. **Isolated test.** The agent prototypes the shared path in a separate git worktree without disturbing the main checkout.
+6. **Independent review.** A fresh context reviews the prototype to check invariants and flag brittle abstractions.
 7. **Plan revision.** If the evidence holds up, it extends the shared code instead of adding a third subsystem.
 8. **Decision trace.** It records a brief note in the issue or PR explaining what triggered the pause, what alternatives were weighed, and what settled the call.
 
