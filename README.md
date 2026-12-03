@@ -4,8 +4,9 @@ Coding agents can finish tickets, pass tests, and keep CI green while still dupl
 
 **Self-steering software engineering** asks how an engineering system can notice when its current plan should change, prove a better path, and improve that judgment over time. The lever is the environment around the model: repository layout, context discovery, verification harnesses, authority boundaries, and decision records.
 
-This repository contains two texts exploring the idea (no code or framework to install):
+This repository contains three texts exploring the idea (no code or framework to install):
 
+- **[How it works in practice](./how-it-works.md)** — a ~6-minute practical overview (~1,500 words) with an everyday walkthrough, tool mapping, and an illustrative `AGENTS.md` example
 - **[Self-steering software engineering](./self-steering-software-engineering.md)** — a ~10-minute technical essay (~2,400 words)
 - **[The Green Build](./the-green-build.md)** ([EPUB](./the-green-build.epub)) — a ~1-hour business novel (~14,200 words)
 
@@ -32,6 +33,17 @@ While building an incremental SQL engine, a coding agent paused on a green build
 In an isolated checkout, it wrote about 20 lines of test harness (and no production code) and verified the combined SQL path against PostgreSQL, an independent reference engine, handwritten expected results, and a deliberately broken query to confirm the checker could still fail.
 
 ## What to read
+
+### The practical overview
+
+[**How Self-Steering Software Engineering Works**](./how-it-works.md) *(~1,500 words · ~6-minute read)*
+
+A quick, concrete guide to how the idea looks in day-to-day agentic coding:
+
+- Step-by-step walkthrough using an everyday notification-system scenario
+- How the concepts map to existing tools (`AGENTS.md`, skills, subagents, git worktrees, CI, decision traces)
+- An illustrative `AGENTS.md` example and how the repository acts as long-term memory
+- Side-by-side comparison of conventional vs. self-steering workflows
 
 ### The technical essay
 
