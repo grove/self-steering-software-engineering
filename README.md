@@ -1,70 +1,68 @@
 # Self-Steering Software Engineering
 
-*When software becomes easy to produce, engineering judgment becomes the scarce resource.*
+Coding agents can finish tickets, pass tests, and keep CI green while still duplicating subsystems and making a codebase harder to change. Passing tests shows that an implementation works; it cannot show that the implementation was worth writing.
 
-Modern coding agents can finish tickets, pass tests, and keep CI green—yet still leave behind duplicated subsystems, brittle abstractions, and software harder to change than it needed to be.
+**Self-steering software engineering** asks how an engineering system can notice when its current plan should change, prove a better path, and improve that judgment over time. The lever is the environment around the model: repository layout, context discovery, verification harnesses, authority boundaries, and decision records.
 
-**Self-steering software engineering** explores how engineering systems can do more than help agents execute a plan reliably: they can recognize when the plan itself should change, and improve how they make that judgment over time. The focus is not just the agent or its harness, but the wider engineering environment around the model: repository structure, context discovery, verification, delegated authority, and accumulated experience.
+This repository contains two texts exploring the idea (no code or framework to install):
 
-> Tests can establish properties of an implementation. They cannot establish that the implementation was worth creating.
+- **[Self-steering software engineering](./self-steering-software-engineering.md)** — a ~10-minute technical essay (~2,400 words)
+- **[The Green Build](./the-green-build.md)** ([EPUB](./the-green-build.epub)) — a ~1-hour business novel (~14,200 words)
 
-## Three concurrent feedback loops
+## How the idea works
 
 ![Self-Steering Software Engineering — Three Concurrent Feedback Loops](./self-steering-loops.svg)
 
-| Loop | Core question | What improves |
-|---|---|---|
-| **Inner (Execution)** | Are we building it right? | The software |
-| **Outer (Strategy)** | Is there a better approach? | The engineering trajectory |
-| **Learning (Capability)** | How do we get better at engineering? | The engineering system |
+The framework splits engineering feedback into three concurrent loops:
 
-These are concurrent responsibilities, not sequential phases or dedicated agent roles. Coding agents have accelerated the inner loop. Without a stronger outer loop and a disciplined—often subtractive—learning loop, faster execution simply builds the wrong thing sooner.
+- **Inner loop (execution):** Write code, run tests, fix review comments, and merge. Coding agents already speed this up.
+- **Outer loop (strategy):** Notice mid-milestone, even when CI is green, that the current plan is creating duplication or friction, then investigate and verify a simpler option before changing course.
+- **Learning loop (capability):** Improve the surrounding engineering system (repo layout, workflows, checks) so those calls happen earlier and at lower cost next time, and remove rules that stop helping.
 
-Self-steering is not unrestricted autonomy. Humans retain authority over objectives, critical constraints, risk tolerance, and irreversible commitments. Delegation should be bounded by evidence, reversible experiments, and independent verification.
+Faster execution on its own just builds the wrong thing sooner. Humans still set product goals, constraints, risk limits, and irreversible commitments; autonomous changes stay bounded, reversible, and backed by independent verification.
 
-## A motivating experiment
+## A concrete example
 
-While building an incremental SQL engine, a coding agent paused on a green build, found overlapping implementations and earlier branch work, then tested whether existing code could be composed instead of recreating it. An isolated experiment added no production code and checked the result against PostgreSQL, an independent reference implementation, handwritten expectations, and negative controls. It demonstrates the feasibility of bounded strategic reassessment—not reliable unattended autonomy or long-term learning.
+While building an incremental SQL engine, a coding agent paused on a green build before starting its next planned task. Guided by repository rules that made architectural checks part of the job, it inspected open branches, found overlapping implementations, and tested whether existing work could be composed instead of building another subsystem.
 
-## Explore the ideas
+In an isolated checkout, it wrote about 20 lines of test harness (and no production code) and verified the combined SQL path against PostgreSQL, an independent reference engine, handwritten expected results, and a deliberately broken query to confirm the checker could still fail.
+
+## What to read
 
 ### The technical essay
 
-[**Self-steering software engineering — From autonomous coding to engineering judgment**](./self-steering-software-engineering.md)
+[**Self-steering software engineering — From autonomous coding to engineering judgment**](./self-steering-software-engineering.md) *(~2,400 words · ~10-minute read)*
 
-*~2,400 words · ~10-minute read*
+Develops the framework starting from the SQL engine example:
 
-The essay develops the framework from the SQL engine experiment, covering strategic reassessment, delegated authority, independent evidence, learning and transfer, procedural debt, and measuring engineering outcomes rather than production volume.
+- Reassessing architecture during green-CI progress
+- Drawing authority boundaries and limiting blast radius
+- Using external oracles and independent checks (and where they fall short)
+- Testing whether process changes actually transfer to new tasks
+- Pruning *procedural debt* as models improve
+- Measuring verified outcomes and complexity instead of PR volume
 
 ### The business novel
 
-[**The Green Build**](./the-green-build.md) · [EPUB edition](./the-green-build.epub)
+[**The Green Build**](./the-green-build.md) · [**EPUB edition**](./the-green-build.epub) *(~14,200 words · 28 chapters + afterword · ~1-hour read)*
 
-*~14,200 words · 28 chapters + afterword · ~1-hour read*
+Inspired by *The Phoenix Project*, this story follows CTO Elin Strand and her team at Northstar Systems over 18 months. Agent adoption has pushed throughput up 340% and test coverage to 94%, every build is green, and their biggest customer has just suspended deployment. The novel shows what goes wrong when a team tries to build engineering judgment into its workflow: unwritten requirements, conflicting parallel changes, misleading benchmarks, rule bloat, and engineers losing touch with the system they approve.
 
-> Everything was working. Except the company.
+## Status and open questions
 
-Inspired by *The Phoenix Project*, this fictional story follows CTO Elin Strand and her team as they try to turn autonomous coding into engineering judgment. It explores hidden requirements, conflicting decisions, misleading experiments, procedural debt, and the risk of engineers losing their understanding of the systems they approve. The novel is an imaginative exploration of the idea, not empirical evidence.
+This is an early research direction, not a validated methodology. The SQL engine example shows that bounded reassessment can work in one real case; *The Green Build* is fiction used to examine failure modes. Neither proves reliable unattended autonomy, sustained learning, or long-term economic payoff.
 
-## What remains unproven
-
-Self-steering software engineering is an emerging research direction, not a validated methodology. The SQL experiment shows that bounded autonomous reassessment can work in a real but limited case. It does not establish reliable unattended autonomy, sustained learning, or long-term economic benefit. The novel explores possibilities through fiction; its outcomes are not empirical evidence.
-
-Open questions include:
+Open questions:
 
 - When does autonomous reassessment create more value than it costs?
-- How can engineering judgment improve across unfamiliar tasks?
-- Which capabilities belong in the environment rather than the model?
-- How can teams preserve human understanding while delegating more work?
-- How can accumulated experience stay useful without becoming procedural debt?
-
-The engineering process must itself be subject to engineering.
+- How can engineering judgment transfer to unfamiliar tasks rather than overfit to past mistakes?
+- Which capabilities belong in the repository and tooling vs. the model?
+- How can teams preserve engineers' understanding of a system while delegating more work?
+- How can accumulated experience stay useful without turning into procedural debt?
 
 ## Discussion
 
-Criticism, counterexamples, experimental results, and alternative approaches are welcome through [GitHub Issues](https://github.com/grove/self-steering-software-engineering/issues).
-
-The ambition is to develop engineering environments that accumulate not only better software, but a better way of building it.
+Criticism, counterexamples, field experience, and alternative approaches are welcome in [GitHub Issues](https://github.com/grove/self-steering-software-engineering/issues).
 
 ## License
 
