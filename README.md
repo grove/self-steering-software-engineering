@@ -36,7 +36,7 @@ In an isolated checkout, it wrote about 20 lines of test harness (and no product
 
 ### The practical overview
 
-[**How Self-Steering Software Engineering Works**](./how-it-works.md) *(~1,700 words · ~7-minute read)*
+[**How Self-Steering Software Engineering Works**](./how-it-works.md) *(Practical overview)*
 
 Shows how the idea applies to current coding agents:
 
@@ -47,7 +47,7 @@ Shows how the idea applies to current coding agents:
 
 ### The technical essay
 
-[**Self-steering software engineering — From autonomous coding to engineering judgment**](./self-steering-software-engineering.md) *(~2,500 words · ~10-minute read)*
+[**Self-steering software engineering — From autonomous coding to engineering judgment**](./self-steering-software-engineering.md) *(Technical essay)*
 
 Develops the framework starting from the SQL engine example:
 
@@ -75,6 +75,12 @@ Open questions:
 - Which capabilities belong in the repository and tooling vs. the model?
 - How can teams preserve engineers' understanding of a system while delegating more work?
 - How can accumulated experience stay useful without turning into procedural debt?
+
+## Related work
+
+[Adaptive Agentic Software Engineering](https://github.com/grove/adaptive-agentic-software-engineering) (AASE) is a complementary reference methodology for accountable delivery, recoverable outcomes, bounded adaptation and project-native adoption. Its [adoption guide](https://github.com/grove/adaptive-agentic-software-engineering/blob/main/adoption/README.md) provides a practical way to introduce one justified improvement and see whether a fresh agent discovers it unaided. Self-steering concentrates on the judgment that changes the technical direction, including when that judgment is worth delegating.
+
+[Compounding Engineering](https://grove.github.io/compounding-engineering/foundations.html) asks a further economic question: can an improvement to engineering make a different capability easier to develop? Its [second-capability pilot](https://github.com/grove/engineering-that-compounds/blob/main/research/second-capability.md) and AASE's [evaluation protocol](https://github.com/grove/adaptive-agentic-software-engineering/blob/main/research/README.md) offer complementary starting points for testing the learning loop. These are proposed research directions, not evidence of combined effectiveness. None is a dependency or required reading for using the three loops.
 
 ## Discussion
 

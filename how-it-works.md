@@ -116,6 +116,16 @@ Boundaries:
 Record a brief decision trace in the issue or PR whenever a reassessment changes the plan.
 ```
 
+### Keep steering when sessions end
+
+The notification example is small enough for one session. Now suppose push notifications are part of a larger milestone and the agent's session ends before integration. A second agent needs more than the decision trace: it needs to know which outcome was authorized, which guarantees still apply, which changes are integrated, what work is in flight, who owns it, and the next useful action.
+
+Keep that state in the existing issue or project record, linking to the applicable contracts, commits, PRs and checks. Reconcile the record with the actual repository on resumption. Do not assume that a lost session means another worker has stopped; establish ownership before editing or integrating overlapping work. Finishing one task is not the same as meeting the outcome's acceptance conditions.
+
+For a consequential technical reassessment, write the question, baseline, alternatives, finite budget and decision rule before running the experiment. For instance, the shared notification path must preserve provider-specific failure isolation and existing retry guarantees. If the budget runs out, keep the known-good approach where possible, record what remains uncertain and continue other ready authorized work. Do not relax acceptance to finish the milestone. Authority to change an internal plan is not authority to revise public commitments, assurance rules, merge or release.
+
+This is the outcome-continuity mechanism developed in the [AASE core](https://github.com/grove/adaptive-agentic-software-engineering/blob/main/methodology/README.md). It does not require a scheduler, dedicated supervisor agent or another tracker. Resumption still depends on the capabilities of the actual client.
+
 ## 4. How the system learns over time
 
 Suppose an agent misses an existing authentication module and writes a duplicate helper, and a human catches it in review. Rather than only fixing the PR, the team treats the miss as a hypothesis about the repository environment:
@@ -129,6 +139,12 @@ Suppose an agent misses an existing authentication module and writes a duplicate
 The model does not need to remember earlier conversations; the repository holds the engineering memory. Testing for transfer separates real improvement from rule accumulation.
 
 Every rule costs context and attention (*procedural debt*), so learning has to be subtractive as well as additive. Formal experiments rarely pay off for small edits. Instead, replay a handful of saved tasks during model upgrades or larger workflow changes, disable individual rules, and delete any whose removal makes no difference. Today this loop is mostly human-led: edits to instructions and workflows carry risks of overfitting and drift, so they belong under the same review discipline as code changes.
+
+### Introduce one improvement, not a framework
+
+If you want to try self-steering on an existing project, choose an ordinary change or recent human correction. Ask your coding agent to examine the project's instructions, existing checks and decision records. Let it propose the smallest local change that could help with the observed difficulty, or explain why the current setup is adequate.
+
+Review the change, keep it in the project's normal entry instructions or tooling, and try another comparable task in a fresh session. Request only the work, not the desired diagnosis or the self-steering method. Check whether the relevant behavior occurred, whether routine work became slower, and whether the same acceptance and authority were preserved. If the client cannot start an independent session, record that limitation rather than claiming transfer. The [AASE adoption guide](https://github.com/grove/adaptive-agentic-software-engineering/blob/main/adoption/README.md) offers a more detailed prompt and verification procedure.
 
 ## 5. A real example
 
