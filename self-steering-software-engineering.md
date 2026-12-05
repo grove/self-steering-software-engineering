@@ -74,6 +74,27 @@ When a signal warrants a pause, compare a few concrete options, including leavin
 
 Self-steering also has clear economic boundaries. When a developer is actively working alongside an agent on a small task, a two-minute human course correction beats an expensive multi-agent investigation. Autonomous reassessment earns its keep over longer unattended horizons, parallel workstreams, and high-correctness codebases where unexamined architectural drift compounds faster than a human checks in.
 
+### Reconsider what the architecture makes possible
+
+The aim is not fewer duplicated lines. Suppose two supplier importers look
+similar but evolve under different pricing rules and failure conditions. A
+shared framework might reduce implementation work while making every subsequent
+change require coordinated verification. Keeping small replaceable implementations
+could be cheaper if a common contract and trustworthy comparison already exist.
+Conversely, a shared invariant-enforcing core may be necessary when independent
+implementations could violate the same business guarantee.
+
+Compare the costs of isolating, understanding, verifying, operating and replacing
+the alternatives, including the work of migration and maintaining a shared
+boundary. Ask which routine changes could become independently delegable and
+which exceptions still need a knowledgeable engineer. A prototype can test a
+specific contract or failure condition, not establish long-term maintainability
+by itself. [Software design after implementation scarcity](https://grove.github.io/software-that-improves-with-age/essays/software-design-after-implementation-scarcity.html)
+develops the economic argument; [engineering by selection](https://grove.github.io/reimagining-software-engineering/essays/engineering-by-selection.html)
+examines the cost of comparing alternatives. Retaining the baseline, discarding
+unnecessary software or choosing a deliberately temporary implementation can be
+a better result than consolidation, within the authorized outcome.
+
 ### Independent judgment and its limits
 
 An agent that has already invested work in an approach tends to anchor on it. Independent architectural or verification specialists help surface unexamined assumptions—especially when they inspect the code and contracts before seeing a preferred solution.
@@ -105,6 +126,24 @@ Human interventions are especially revealing. Whenever an engineer steps in to p
 In a multi-engineer team, though, not every intervention reflects a clear-cut defect. Experienced engineers routinely disagree over whether a consolidation is cleaner or premature, or which trade-off best fits the roadmap. Turning every correction into a rule causes the system to overfit to whichever reviewer spoke last, encoding personal taste as conflicting policy. The learning loop should capture agreed team conventions and demonstrated failure modes—and leave genuine architectural disagreements with the team rather than burying them in repository instructions.
 
 There is also an important difference in agency here. In the inner and outer loops, the engineering system itself acts. In the learning loop, much of the work today is still human-led: engineers read traces, adjust instructions, and curate skills. Automating that loop further is harder than automating coding: a system that rewrites its own operating rules runs straight into credit assignment, behavioral drift, and self-modification governance. Process changes need the same team review discipline as code changes.
+
+### Keep the engineers able to steer
+
+A repository can learn to catch an architectural mistake without its engineers
+becoming better at recognizing the same mistake. As routine work is delegated,
+make time for engineers to predict unfamiliar failure behavior, inspect a
+counterexample and explain a consequential design trade-off. Choose cases
+that exercise the actual judgment rather than asking people to repeat the
+agent's rationale. A knowledgeable colleague can gradually withdraw support
+as learners become able to investigate independently. Preserve the ability
+to challenge the system and respond to surprises, not a requirement to
+implement everything by hand.
+
+[Implementation and understanding](https://grove.github.io/software-that-improves-with-age/essays/implementation-and-understanding.html)
+and [How engineers become engineers](https://grove.github.io/engineering-that-compounds/essays/how-engineers-become-engineers.html)
+develop this concern. The optional [reader review guide](https://github.com/grove/software-engineering-for-the-ai-age/blob/main/reader-review.md)
+illustrates how human learning could be investigated separately from fresh-agent
+performance. Neither kind of improvement substitutes for the other.
 
 ### Demonstrating improvement
 

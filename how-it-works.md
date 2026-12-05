@@ -154,6 +154,17 @@ If you want to try self-steering on an existing project, choose an ordinary chan
 
 Review the change, keep it in the project's normal entry instructions or tooling, and try another comparable task in a fresh session. Request only the work, not the desired diagnosis or the self-steering method. Check whether the relevant behavior occurred, whether routine work became slower, and whether the same acceptance and authority were preserved. If the client cannot start an independent session, record that limitation rather than claiming transfer. The [AASE adoption guide](https://github.com/grove/adaptive-agentic-software-engineering/blob/main/adoption/README.md) offers a more detailed prompt and verification procedure.
 
+### Use an existing pattern where it fits
+
+The [Patterns of Compounding Engineering](https://grove.github.io/patterns-of-compounding-engineering/)
+field guide has small practices for recurring problems. Try
+[differential verification](https://grove.github.io/patterns-of-compounding-engineering/patterns/differential-verification.html)
+when comparing alternative implementations, [verified retrieval](https://grove.github.io/patterns-of-compounding-engineering/patterns/verified-retrieval.html)
+when a successor misses a qualification, or
+[retire the workaround](https://grove.github.io/patterns-of-compounding-engineering/patterns/retire-the-workaround.html)
+when a rule no longer serves its purpose. Choose the one that resolves the
+observed difficulty; none requires another agent or mandatory workflow.
+
 ## 5. A real example
 
 The [technical essay](./self-steering-software-engineering.md) opens with a real case from building an incremental SQL engine.
