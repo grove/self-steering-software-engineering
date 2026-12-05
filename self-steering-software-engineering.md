@@ -88,6 +88,12 @@ Self-steering over a milestone requires continuity as well as judgment. An agent
 
 [Adaptive Agentic Software Engineering](https://github.com/grove/adaptive-agentic-software-engineering/blob/main/methodology/README.md) develops this operating discipline in more detail, including decision authority over acceptance, integration and release. Its practical adoption mechanism tests whether a fresh session can discover local improvements from an ordinary task. These mechanisms complement the three loops rather than introducing a fourth responsibility or making continuous execution a property of documentation alone.
 
+### Where technical steering meets other decisions
+
+The outer loop can encounter evidence that invalidates a premise of the authorized outcome rather than just the technical plan. A cheaper design is not permission to change what was promised; a technical discovery may nevertheless make a previously rejected product option worth investigating. Return material findings, affected commitments, uncertainty and alternatives to the relevant decision owner. When the owner changes the commitment, reconcile active work, acceptance and stale evidence before continuing. Ordinary internal choices remain delegated.
+
+[Adaptive Value Creation](https://github.com/grove/adaptive-value-creation/blob/main/adaptive-value-creation.md) examines how these feedback paths work across independently adaptive disciplines. Its counterpart to green-build structural drift is apparently healthy delivery throughput alongside a growing queue of unevaluated hypotheses or conflicting exposures. If verification, release or evaluation capacity is the constraint, prefer reducing or sequencing dependent work to producing more candidates. Engineering can pursue unrelated authorized work. Decisions about shared exposure, product priorities or organizational investment belong to their respective owners, not to a new engineering super-agent.
+
 ## Learning to engineer
 
 Most projects already capture the raw material for a learning loop in their issues, pull requests, commit history, and verification logs. For a consequential reassessment, the record does not need a new governance form—just a brief decision trace in the existing issue or pull request noting what triggered the pause, which alternatives were weighed, what evidence settled the call and at what cost, and whether anything in the workflow should change.
@@ -121,6 +127,8 @@ Learning must therefore be subtractive as well as additive. Deleting an ineffect
 An agent that proves a planned component is unnecessary writes less code, closes fewer tasks, and opens fewer pull requests while delivering more value than one that dutifully builds the wrong thing. Conventional output metrics score that contribution backwards.
 
 Evaluation should measure outcomes against total cost: independently verified working functionality, resulting system complexity, and full resource spend including dead-end investigations, specialist runs, and coordination overhead. Over time, it should also track how often the system spots structural problems before a human intervenes and whether previously fixed blind spots return. The absence of human intervention proves little on its own; independent verification can still uncover defects that both the agent and the team missed.
+
+A technically better approach can reduce complexity or engineering cost without improving the intended customer outcome. Distinguish those results from safe exposure and observed product value, and count downstream evaluation, decision and coordination effort when a claim crosses disciplines. The [AVC research propositions](https://github.com/grove/adaptive-value-creation/blob/main/adaptive-value-creation.md#7-testable-propositions) offer complementary tests of interface improvements. A local steering experiment remains useful without proving a wider organizational benefit.
 
 ## Cumulative engineering capability
 

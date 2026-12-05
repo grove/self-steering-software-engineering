@@ -82,6 +82,8 @@ Open questions:
 
 [Compounding Engineering](https://grove.github.io/compounding-engineering/foundations.html) asks a further economic question: can an improvement to engineering make a different capability easier to develop? Its [second-capability pilot](https://github.com/grove/engineering-that-compounds/blob/main/research/second-capability.md) and AASE's [evaluation protocol](https://github.com/grove/adaptive-agentic-software-engineering/blob/main/research/README.md) offer complementary starting points for testing the learning loop. These are proposed research directions, not evidence of combined effectiveness. None is a dependency or required reading for using the three loops.
 
+[Adaptive Value Creation](https://github.com/grove/adaptive-value-creation) examines how independently adaptive disciplines coordinate around shared outcomes when their capabilities change at different rates. It complements self-steering at the boundary between technical judgment and product, operational and organizational decisions. Engineering can surface evidence that changes what should be built; the responsible decision owners determine whether the commitment changes. Neither successful implementation nor technical reassessment alone proves customer value.
+
 ## Discussion
 
 Criticism, counterexamples, field experience, and alternative approaches are welcome in [GitHub Issues](https://github.com/grove/self-steering-software-engineering/issues).

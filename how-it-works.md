@@ -126,6 +126,14 @@ For a consequential technical reassessment, write the question, baseline, altern
 
 This is the outcome-continuity mechanism developed in the [AASE core](https://github.com/grove/adaptive-agentic-software-engineering/blob/main/methodology/README.md). It does not require a scheduler, dedicated supervisor agent or another tracker. Resumption still depends on the capabilities of the actual client.
 
+### When the finding changes the question
+
+Suppose discovery wanted push notifications because customers were missing time-sensitive messages. The agent finds that an existing notification mechanism can satisfy the requirement, but also notices that the underlying evidence points to delayed dispatch rather than a missing delivery channel. The first finding may justify an internal design change; the second challenges the proposed product solution.
+
+Give the product owner the evidence, its uncertainty, the alternative worth investigating and the decision needed. The agent does not drop an accepted requirement on that basis alone. If the owner revises the hypothesis or authorizes a narrower outcome, reconcile the affected work and independent acceptance checks. If the decision remains unresolved, hold only dependent work. Verify the implementation under its actual contract; assessing whether fewer customers miss messages requires separate outcome evidence.
+
+[Adaptive Value Creation](https://github.com/grove/adaptive-value-creation/blob/main/how-it-works.md) explores this exchange of intent, evidence and decision authority between disciplines. It also considers cases where several individually successful changes compete for the same evaluation capacity. More engineering output is not always a reason to increase concurrent delivery.
+
 ## 4. How the system learns over time
 
 Suppose an agent misses an existing authentication module and writes a duplicate helper, and a human catches it in review. Rather than only fixing the PR, the team treats the miss as a hypothesis about the repository environment:
