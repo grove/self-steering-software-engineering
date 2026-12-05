@@ -1,13 +1,13 @@
 # Self-Steering Software Engineering
 
-Coding agents can finish tickets, pass tests, and keep CI green while still duplicating subsystems and making a codebase harder to change. Passing tests shows that an implementation works; it cannot show that the implementation was worth writing.
+Coding agents can finish tickets, pass tests, and keep CI green while still duplicating subsystems and making a codebase harder to change. Passing tests supports particular claims about an implementation; it cannot establish untested behavior or show that the implementation was worth writing.
 
 **Self-steering software engineering** asks how an engineering system can notice when its current plan should change, prove a better path, and improve that judgment over time. The lever is the environment around the model: repository layout, context discovery, verification harnesses, authority boundaries, and decision records.
 
 This repository contains three texts exploring the idea (no code or framework to install):
 
-- **[How it works in practice](./how-it-works.md)** — a ~7-minute practical overview (~1,700 words)
-- **[Self-steering software engineering](./self-steering-software-engineering.md)** — a ~10-minute technical essay (~2,500 words)
+- **[How it works in practice](./how-it-works.md)** — a practical overview
+- **[Self-steering software engineering](./self-steering-software-engineering.md)** — a technical essay
 - **[The Green Build](./the-green-build.md)** ([EPUB](./the-green-build.epub)) — a ~1-hour business novel (~14,200 words)
 
 ## How the idea works
@@ -18,7 +18,7 @@ Engineering feedback runs across three concurrent loops: ongoing responsibilitie
 
 | Loop | Core question | What it does in practice | What improves |
 |---|---|---|---|
-| **Inner (Execution)** | Are we building this right? | Writes code for the assigned task, runs local builds and independent tests, addresses review comments, and merges. | The software |
+| **Inner (Execution)** | Are we building this right? | Implements an authorized increment, runs applicable checks, addresses review findings, and integrates only within delegated authority. | The software |
 | **Outer (Strategy)** | Is there a better approach? | Fires mid-milestone, even when CI is green, when structural signals or new findings show the plan is drifting. Compares options (including leaving code separate) and tests simpler paths in isolation before changing course. | The plan and architecture |
 | **Learning (Capability)** | How do we make better calls next time? | Turns surprises, rework, and human course corrections into changes to the environment around the model (repo layout, discovery, checks), and deletes rules that stop paying for themselves. | The engineering system (model weights stay unchanged) |
 
@@ -78,11 +78,13 @@ Open questions:
 
 ## Related work
 
-[Adaptive Agentic Software Engineering](https://github.com/grove/adaptive-agentic-software-engineering) (AASE) is a complementary reference methodology for accountable delivery, recoverable outcomes, bounded adaptation and project-native adoption. Its [adoption guide](https://github.com/grove/adaptive-agentic-software-engineering/blob/main/adoption/README.md) provides a practical way to introduce one justified improvement and see whether a fresh agent discovers it unaided. Self-steering concentrates on the judgment that changes the technical direction, including when that judgment is worth delegating.
+[Adaptive Agentic Software Engineering](https://github.com/grove/adaptive-agentic-software-engineering) (AASE) is a complementary reference methodology for accountable delivery, recoverable outcomes, bounded adaptation and project-native adoption. Its [adoption guide](https://github.com/grove/adaptive-agentic-software-engineering/blob/main/adoption/README.md) provides a practical way to introduce one justified improvement and see whether a fresh agent discovers it unaided. Self-steering concentrates on the judgment that changes the technical direction, including when that judgment is worth delegating. Its execution, strategy and capability loops correspond to AASE's delivery, adaptation and learning responsibilities. The [AASE core](https://github.com/grove/adaptive-agentic-software-engineering/blob/main/methodology/README.md) defines obligations only for its explicitly adopted scope; neither text grants authority to integrate or change commitments.
 
 [Compounding Engineering](https://grove.github.io/compounding-engineering/foundations.html) asks a further economic question: can an improvement to engineering make a different capability easier to develop? Its [second-capability pilot](https://github.com/grove/engineering-that-compounds/blob/main/research/second-capability.md) and AASE's [evaluation protocol](https://github.com/grove/adaptive-agentic-software-engineering/blob/main/research/README.md) offer complementary starting points for testing the learning loop. These are proposed research directions, not evidence of combined effectiveness. None is a dependency or required reading for using the three loops.
 
 [Adaptive Value Creation](https://github.com/grove/adaptive-value-creation) examines how independently adaptive disciplines coordinate around shared outcomes when their capabilities change at different rates. It complements self-steering at the boundary between technical judgment and product, operational and organizational decisions. Engineering can surface evidence that changes what should be built; the responsible decision owners determine whether the commitment changes. Neither successful implementation nor technical reassessment alone proves customer value.
+
+The [shared vocabulary and conceptual map](https://grove.github.io/compounding-engineering/start/compounding-organizations.html#shared-vocabulary) explains the different claims about engineering, customer value, capability and human learning.
 
 ## Discussion
 
